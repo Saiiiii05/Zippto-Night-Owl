@@ -1,7 +1,8 @@
 import pandas as pd
 
 def load_city_performance():
-    return pd.read_csv("city_performance.csv")
+    from pathlib import Path
+    return pd.read_csv(Path(__file__).parent / "city_performance.csv")
 
 
 def get_business_summary():
