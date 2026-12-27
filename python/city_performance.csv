@@ -1,0 +1,5 @@
+city,total_orders,delivered_orders,cancelled_orders,total_gmv,avg_delivery_minutes
+Bengaluru,113433,107135,2864,60680176.29,9.45
+Mumbai,102716,97030,2634,54955717.09,9.42
+Gurugram,60086,56772,1536,32270773.85,9.45
+Hyderabad,59412,56044,1627,31724538.97,9.43
