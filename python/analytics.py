@@ -1,36 +1,7 @@
-
 import pandas as pd
-from database import get_engine
 
 def load_city_performance():
-    engine = get_engine()
-
-    query = """
-        SELECT
-            city,
-            COUNT(*) AS total_orders,
-            COUNT(*) FILTER (
-                WHERE status = 'DELIVERED'
-            ) AS delivered_orders,
-            COUNT(*) FILTER (
-                WHERE status = 'CANCELLED'
-            ) AS cancelled_orders,
-            ROUND(
-                SUM(gmv) FILTER (
-                    WHERE status = 'DELIVERED'
-                )::numeric, 2
-            ) AS total_gmv,
-            ROUND(
-                AVG(delivered_minutes) FILTER (
-                    WHERE status = 'DELIVERED'
-                )::numeric, 2
-            ) AS avg_delivery_minutes
-        FROM zippto_clean.orders_final
-        GROUP BY city
-        ORDER BY total_gmv DESC;
-    """
-
-    return pd.read_sql(query, engine)
+    return pd.read_csv("city_performance.csv")
 
 
 def get_business_summary():
@@ -46,8 +17,8 @@ def get_business_summary():
         "Delivered Orders": int(delivered),
         "Cancelled Orders": int(cancelled),
         "Total GMV": round(float(total_gmv), 2),
-        "Cancellation Rate": round(
-            cancelled / total_orders * 100, 2
+        "Cancellation Rate": (
+            cancelled / total_orders * 100
         ) if total_orders else 0
     }
 
